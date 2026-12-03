@@ -3,9 +3,11 @@ package main
 import (
 	"bufio"
 	"fmt"
-	"github.com/ikawaha/kagome/tokenizer"
 	"os"
 	"strings"
+
+	"github.com/ikawaha/kagome-dict/ipa"
+	"github.com/ikawaha/kagome/v2/tokenizer"
 )
 
 func main() {
@@ -16,8 +18,13 @@ func main() {
 	defer fp.Close()
 	scanner := bufio.NewScanner(fp)
 
+	// v1 の tokenizer.New() と同じ IPA 辞書を使う
+	t, err := tokenizer.New(ipa.Dict())
+	if err != nil {
+		panic(err)
+	}
+
 	for scanner.Scan() {
-		t := tokenizer.New()
 		tokens := t.Tokenize(scanner.Text())
 		for _, token := range tokens {
 			if token.Class == tokenizer.DUMMY {

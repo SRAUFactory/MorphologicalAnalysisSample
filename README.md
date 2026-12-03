@@ -6,7 +6,7 @@ Go の日本語形態素解析エンジンである [kagome](https://github.com/
 テキストファイルを読み込み、行ごとに日本語の文章を解析して、単語の表層形（Surface）と品詞などの素性（Features）をタブ区切りで出力します。
 
 ## 必要要件
-- Go 1.26.3 以上
+- Go 1.27.4 以上
 
 ## 使い方
 
@@ -39,4 +39,5 @@ EOS
 ```
 
 ## 使用ライブラリ
-- [github.com/ikawaha/kagome](https://github.com/ikawaha/kagome) (v1.11.2)
+- [github.com/ikawaha/kagome/v2](https://github.com/ikawaha/kagome) (v2.11.1)
+- [github.com/ikawaha/kagome-dict/ipa](https://github.com/ikawaha/kagome-dict) (v1.2.6、IPA 辞書)
